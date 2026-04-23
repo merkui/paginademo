@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SneakerDrop - Tienda de Zapatillas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">SneakerDrop</div>
+    <nav class="nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#" id="carrito-btn">Carrito</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div class="hero-title">Tus zapatillas favoritas, a un click</div>
+    <div class="hero-sub">Descubrí los últimos lanzamientos y clásicos de siempre en SneakerDrop</div>
+    <button class="cta-btn">Ver Carrito</button>
+  </div>
+  <div id="catalogo" class="catalogo"></div>
+  <div id="carrito" class="carrito-lateral">
+    <button class="cerrar-carrito" id="carrito-cerrar">×</button>
+    <div class="carrito-titulo">Carrito</div>
+    <div class="carrito-lista" id="carrito-lista"></div>
+    <div class="carrito-total" id="carrito-total"></div>
+  </div>
+  <script type="module" src="ui.js"></script>
+  <div id="contacto" class="contacto">
+    <div class="contacto-titulo">Contacto</div>
+    <form class="contacto-form" onsubmit="return validarContacto()">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+  <script>
+    function validarContacto() {
+      var n=document.getElementById('nombre').value;
+      var e=document.getElementById('email').value;
+      var m=document.getElementById('mensaje').value;
+      if(n.length<2||e.indexOf('@')===-1||m.length<5){alert('Completá todos los campos correctamente');return false;}
+      alert('¡Gracias por contactarnos, '+n+'!');
+      document.getElementById('nombre').value='';
+      document.getElementById('email').value='';
+      document.getElementById('mensaje').value='';
+      return false;
+    }
+  </script>
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#">Términos</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" style="color:#ff3c3c;">&#x1F465;</a>
+      <a href="https://facebook.com" target="_blank">&#x1F426;</a>
+      <a href="https://twitter.com" target="_blank">&#x1F426;</a>
+    </div>
+    <div style="font-size:.95rem;">© 2026 SneakerDrop</div>
+  </div>
+</body>
+</html>
